@@ -1,0 +1,1 @@
+<p><a class="button button-primary" href="{{ route('admin.bookings.index') }}">🛠️ {{ __('Bookings') }}</a> <a class="button button-quiet" href="{{ route('admin.workshop') }}">⚙️ {{ __('Services and settings') }}</a></p>
