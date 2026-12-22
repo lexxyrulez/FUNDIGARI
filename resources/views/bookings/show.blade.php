@@ -5,22 +5,26 @@
 
 @section('content')
     <x-heading :title="__('Booking :code', ['code' => $booking->code])" />
-    <div class="rent-status rent-status-{{ ['cancelled' => 'cancelled', 'done' => 'paid', 'new' => 'due_soon'][$booking->status] ?? 'due_soon' }}">
-        <p class="rent-status-title">{{ $booking->car }} {{ $booking->plate }}</p>
-        <p class="rent-status-amount">{{ __(\App\Models\Booking::STATUSES[$booking->status]) }}</p>
-        <div class="fact-row">
+    <section class="fg-status fg-status-{{ $booking->status }}">
+        <div class="fg-grid" aria-hidden="true"></div>
+        <div class="fg-status-top">
+            <span class="fg-chip"><span class="fg-dot"></span>{{ __(\App\Models\Booking::STATUSES[$booking->status]) }}</span>
+            <span class="code">#{{ $booking->code }}</span>
+        </div>
+        <h2>{{ $booking->car }} @if ($booking->plate)<small>{{ $booking->plate }}</small>@endif</h2>
+        @if ($booking->status !== 'cancelled')
+            <ol class="fg-track" style="--done: {{ min($booking->step(), 4) }}">
+                @foreach (array_slice(\App\Models\Booking::STATUSES, 0, 5) as $status => $label)
+                    <li class="{{ $loop->index < $booking->step() || $booking->status === 'done' ? 'is-done' : ($loop->index === $booking->step() ? 'is-now' : '') }}">{{ __($label) }}</li>
+                @endforeach
+            </ol>
+        @endif
+        <div class="fg-facts">
             <span><small>{{ __('Day') }}</small> {{ $booking->day->translatedFormat('l, j F') }}</span>
             <span><small>{{ __('Time') }}</small> {{ __(\App\Models\Booking::TIMES[$booking->time]) }}</span>
             @if ($booking->mechanic)<span><small>{{ __('Mechanic') }}</small> {{ $booking->mechanic }}</span>@endif
         </div>
-    </div>
-    @if ($booking->status !== 'cancelled')
-        <ol class="steps">
-            @foreach (array_slice(\App\Models\Booking::STATUSES, 0, 5) as $status => $label)
-                <li>{{ $loop->index <= $booking->step() ? '✅' : '⬜' }} {{ __($label) }}</li>
-            @endforeach
-        </ol>
-    @endif
+    </section>
     <section class="card">
         <dl class="receipt-lines">
             <dt>{{ __('Services') }}</dt><dd>{{ $booking->serviceNames() }}</dd>

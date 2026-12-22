@@ -2,7 +2,7 @@
 
 return [
     'name' => 'Fundi Gari',
-    'color' => '#c81e3a',
+    'color' => '#0b2259',
     'tagline' => 'Car service where your car is',
     'description' => 'Book an oil change, brake pads, tyres and more. The mechanic comes to your home or office.',
     'organisation' => null,

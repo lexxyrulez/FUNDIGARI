@@ -6,8 +6,8 @@
     "start_url": "/dashboard",
     "scope": "/",
     "display": "standalone",
-    "background_color": "#f7f7f9",
-    "theme_color": "#c81e3a",
+    "background_color": "#f4f7ff",
+    "theme_color": "#0b2259",
     "categories": [
         "business",
         "lifestyle"
